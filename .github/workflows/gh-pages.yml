@@ -1,0 +1,75 @@
+# ============================================================
+# GitHub Actions Workflow: Deploy documentation
+#
+# This workflow publishes the docsify documentation site to
+# GitHub Pages. docsify renders the Markdown files in the
+# browser, so there is no build step: the workflow only
+# collects the site files and deploys them.
+#
+# Trigger:
+#   - Runs automatically when files are pushed to the main branch.
+#   - Can be started manually (workflow_dispatch).
+#
+# Workflow steps:
+#   1. Checkout repository source code.
+#   2. Copy the site files (index.html, docsify sidebar/navbar/
+#      coverpage, README files, LICENSE, docs/) into _site.
+#      claude/ and references/ are not published.
+#   3. Upload _site as a GitHub Pages artifact.
+#   4. Deploy the artifact to GitHub Pages.
+#
+# Repository settings: Settings > Pages > Source = "GitHub Actions".
+#
+# The deployed documentation will be available at:
+#   https://yunshuangxiao.github.io/how-claude-project-works/
+#
+# ============================================================
+
+name: deploy gh pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Collect site files
+        run: |
+          mkdir -p _site
+          cp index.html .nojekyll _coverpage.md _navbar.md _sidebar.md _site/
+          cp README.md README_EN.md LICENSE _site/
+          cp -r docs _site/
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
