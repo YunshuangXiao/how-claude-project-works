@@ -69,16 +69,28 @@
 
 ```mermaid
 graph LR
-    A[线程开始] --> B[从默认分支<br/>新建分支]
-    B --> C[修改代码<br/>运行测试]
-    C --> D{开 PR?}
-    D -->|你要求时<br/>或修 bug 等具体改动| E[开 PR]
-    E --> F[auto-fix<br/>监听 PR]
-    F -->|CI 失败| G[推送修复]
-    F -->|评审意见| H[处理评审意见]
+    A["#nbsp;#nbsp;线程开始#nbsp;#nbsp;"] --> B["#nbsp;#nbsp;从默认分支#nbsp;#nbsp;<br/>#nbsp;#nbsp;新建分支#nbsp;#nbsp;"]
+    B --> C["#nbsp;#nbsp;修改代码#nbsp;#nbsp;<br/>#nbsp;#nbsp;运行测试#nbsp;#nbsp;"]
+    C --> D{"#nbsp;#nbsp;开 PR?#nbsp;#nbsp;"}
+    D -->|"#nbsp;你要求时#nbsp;<br/>#nbsp;或修 bug 等具体改动#nbsp;"| E["#nbsp;#nbsp;开 PR#nbsp;#nbsp;"]
+    E --> F["#nbsp;#nbsp;auto-fix#nbsp;#nbsp;<br/>#nbsp;#nbsp;监听 PR#nbsp;#nbsp;"]
+    F -->|"#nbsp;CI 失败#nbsp;"| G["#nbsp;#nbsp;推送修复#nbsp;#nbsp;"]
+    F -->|"#nbsp;评审意见#nbsp;"| H["#nbsp;#nbsp;处理评审意见#nbsp;#nbsp;"]
     G & H --> F
-    F -->|检查通过| I[告诉你<br/>PR 可评审]
-    I --> J[你评审、合并]
+    F -->|"#nbsp;检查通过#nbsp;"| I["#nbsp;#nbsp;告诉你#nbsp;#nbsp;<br/>#nbsp;#nbsp;PR 可评审#nbsp;#nbsp;"]
+    I --> J["#nbsp;#nbsp;你评审、合并#nbsp;#nbsp;"]
+
+    style A fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style B fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style C fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style D fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style E fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style F fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style G fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style H fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style I fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style J fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    linkStyle default fill:none,stroke:#57606a,stroke-width:1.5px
 ```
 
 | 环节 | 默认行为 |

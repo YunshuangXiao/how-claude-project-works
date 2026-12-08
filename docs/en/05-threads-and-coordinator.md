@@ -56,16 +56,27 @@ The coordinator **doesn't read its full history**. It works from recent messages
 
 ```mermaid
 graph LR
-    A[Coordinator starts a thread] --> B[Provision<br/>cloud environment + clone repos]
-    B --> C[Load standing context]
-    C --> D[Do the task]
-    D -->|needs approval| W[Wait for your answer in the thread]
+    A["#nbsp;#nbsp;Coordinator starts a thread#nbsp;#nbsp;"] --> B["#nbsp;#nbsp;Provision#nbsp;#nbsp;<br/>#nbsp;#nbsp;cloud environment + clone repos#nbsp;#nbsp;"]
+    B --> C["#nbsp;#nbsp;Load standing context#nbsp;#nbsp;"]
+    C --> D["#nbsp;#nbsp;Do the task#nbsp;#nbsp;"]
+    D -->|"#nbsp;needs approval#nbsp;"| W["#nbsp;#nbsp;Wait for your answer in the thread#nbsp;#nbsp;"]
     W --> D
-    D --> E[Deliver<br/>PR / files]
-    E --> F[Report to the coordinator]
-    F -->|watching a PR| G[Woken by CI failures or review comments]
+    D --> E["#nbsp;#nbsp;Deliver#nbsp;#nbsp;<br/>#nbsp;#nbsp;PR / files#nbsp;#nbsp;"]
+    E --> F["#nbsp;#nbsp;Report to the coordinator#nbsp;#nbsp;"]
+    F -->|"#nbsp;watching a PR#nbsp;"| G["#nbsp;#nbsp;Woken by CI failures or review comments#nbsp;#nbsp;"]
     G --> D
-    F --> H[Resolved]
+    F --> H["#nbsp;#nbsp;Resolved#nbsp;#nbsp;"]
+
+    style A fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style B fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style C fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style D fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style W fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style E fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style F fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style G fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style H fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    linkStyle default fill:none,stroke:#57606a,stroke-width:1.5px
 ```
 
 | Stage | Description |

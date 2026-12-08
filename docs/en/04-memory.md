@@ -27,10 +27,15 @@
 
 ```mermaid
 graph LR
-    A[Non-project chats<br/>account memory] -->|usable in projects by default| P1[Project A memory]
-    A -->|usable in projects by default| P2[Project B memory]
-    P1 -.not shared.- P2
-    P1 -->|referenced when account memory is on| A
+    A["#nbsp;#nbsp;Non-project chats#nbsp;#nbsp;<br/>#nbsp;#nbsp;account memory#nbsp;#nbsp;"] -->|"#nbsp;usable in projects by default#nbsp;"| P1["#nbsp;#nbsp;Project A memory#nbsp;#nbsp;"]
+    A -->|"#nbsp;usable in projects by default#nbsp;"| P2["#nbsp;#nbsp;Project B memory#nbsp;#nbsp;"]
+    P1 -.-|"#nbsp;not shared#nbsp;"| P2
+    P1 -->|"#nbsp;referenced when account memory is on#nbsp;"| A
+
+    style A fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style P1 fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style P2 fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    linkStyle default fill:none,stroke:#57606a,stroke-width:1.5px
 ```
 
 Classic projects in Cowork follow the same rules: no sharing between projects, shared with non-project chats by default, separable with **Use account memory**. Note that Cowork uses memory only when it **runs in the cloud**; local Cowork sessions don't use memory.

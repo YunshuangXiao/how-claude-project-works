@@ -27,10 +27,15 @@
 
 ```mermaid
 graph LR
-    A[非项目对话<br/>账号记忆] -->|默认可被项目使用| P1[项目 A 记忆]
-    A -->|默认可被项目使用| P2[项目 B 记忆]
-    P1 -.不互通.- P2
-    P1 -->|账号记忆开启时可被引用| A
+    A["#nbsp;#nbsp;非项目对话#nbsp;#nbsp;<br/>#nbsp;#nbsp;账号记忆#nbsp;#nbsp;"] -->|"#nbsp;默认可被项目使用#nbsp;"| P1["#nbsp;#nbsp;项目 A 记忆#nbsp;#nbsp;"]
+    A -->|"#nbsp;默认可被项目使用#nbsp;"| P2["#nbsp;#nbsp;项目 B 记忆#nbsp;#nbsp;"]
+    P1 -.-|"#nbsp;不互通#nbsp;"| P2
+    P1 -->|"#nbsp;账号记忆开启时可被引用#nbsp;"| A
+
+    style A fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style P1 fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style P2 fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    linkStyle default fill:none,stroke:#57606a,stroke-width:1.5px
 ```
 
 Cowork 中的经典版项目遵循同样的规则：项目之间不互通，默认与项目外的对话共享，可以用 **Use account memory** 关闭。注意 Cowork 只有在**云端运行时**才使用记忆，本地 Cowork 会话不使用记忆。

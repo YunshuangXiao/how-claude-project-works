@@ -56,16 +56,27 @@
 
 ```mermaid
 graph LR
-    A[协调者创建线程] --> B[准备环境<br/>克隆仓库]
-    B --> C[加载常驻上下文]
-    C --> D[执行任务]
-    D -->|需要审批| W[等待你<br/>在线程内回答]
+    A["#nbsp;#nbsp;协调者创建线程#nbsp;#nbsp;"] --> B["#nbsp;#nbsp;准备环境#nbsp;#nbsp;<br/>#nbsp;#nbsp;克隆仓库#nbsp;#nbsp;"]
+    B --> C["#nbsp;#nbsp;加载常驻上下文#nbsp;#nbsp;"]
+    C --> D["#nbsp;#nbsp;执行任务#nbsp;#nbsp;"]
+    D -->|"#nbsp;需要审批#nbsp;"| W["#nbsp;#nbsp;等待你#nbsp;#nbsp;<br/>#nbsp;#nbsp;在线程内回答#nbsp;#nbsp;"]
     W --> D
-    D --> E[交付<br/>PR / 文件]
-    E --> F[回报协调者]
-    F -->|PR 被监听| G[CI 失败或<br/>收到评审时唤醒]
+    D --> E["#nbsp;#nbsp;交付#nbsp;#nbsp;<br/>#nbsp;#nbsp;PR / 文件#nbsp;#nbsp;"]
+    E --> F["#nbsp;#nbsp;回报协调者#nbsp;#nbsp;"]
+    F -->|"#nbsp;PR 被监听#nbsp;"| G["#nbsp;#nbsp;CI 失败或#nbsp;#nbsp;<br/>#nbsp;#nbsp;收到评审时唤醒#nbsp;#nbsp;"]
     G --> D
-    F --> H[Resolved]
+    F --> H["#nbsp;#nbsp;Resolved#nbsp;#nbsp;"]
+
+    style A fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style B fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style C fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style D fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style W fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style E fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style F fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style G fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style H fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    linkStyle default fill:none,stroke:#57606a,stroke-width:1.5px
 ```
 
 | 阶段 | 说明 |

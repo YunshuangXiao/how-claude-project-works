@@ -93,7 +93,15 @@
       --sidebar-nav-link-background--active: var(--gh-hover);
       --sidebar-nav-link-border-color--active: var(--gh-accent);
       --sidebar-nav-strong-color: var(--gh-fg-muted);
-      --sidebar-toggle-background: var(--gh-bg);
+      --sidebar-toggle-background: var(--gh-bg-muted);
+      --sidebar-toggle-height: 32px;
+      --sidebar-toggle-width: 32px;
+      --sidebar-toggle-offset-top: 12px;
+      --sidebar-toggle-offset-left: 8px;
+      --sidebar-toggle-border-width: 1px;
+      --sidebar-toggle-border-style: solid;
+      --sidebar-toggle-border-color: var(--gh-border);
+      --sidebar-toggle-border-radius: 6px;
       --sidebar-toggle-icon-color: var(--gh-fg-muted);
 
       --navbar-root-color: var(--gh-fg);
@@ -204,6 +212,9 @@
     .sidebar-lang a:hover { background: var(--gh-hover); }
     .sidebar-lang a.active { background: var(--gh-accent); border-color: var(--gh-accent); color: #fff; font-weight: 600; }
     /* Header buttons like GitHub's secondary buttons */
+    /* Sidebar toggle: same size, border and top line as the header buttons, and stays put on scroll */
+    @media (min-width: 48em) { .sidebar-toggle { position: fixed; } }
+    .sidebar-toggle .sidebar-toggle-button:hover { background: var(--gh-hover); }
     .top-btn-group { position: fixed; top: 12px; right: 16px; z-index: 999; display: flex; gap: 8px; }
     .top-btn {
       height: 32px; padding: 0 12px; display: inline-flex; align-items: center; gap: 6px;
@@ -215,6 +226,7 @@
     .github-corner { display: none; }
     @media (max-width: 768px) {
       .top-btn-group { top: 8px; right: 8px; }
+      :root { --sidebar-toggle-offset-top: 8px; }
       .markdown-section { padding: 24px 16px; }
     }
   </style>

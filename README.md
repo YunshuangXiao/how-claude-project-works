@@ -27,9 +27,9 @@ Claude 里的"项目"现在有两种：
 
 ```mermaid
 graph TB
-    Team["#nbsp;#nbsp;组织成员#nbsp;#nbsp;"] -->|共享| Shared
-    User["#nbsp;#nbsp;你#nbsp;#nbsp;"] -->|新建对话| Chats
-    AccMem["#nbsp;#nbsp;账号记忆#nbsp;#nbsp;"] -.->|可关闭| Chats
+    Team["#nbsp;#nbsp;组织成员#nbsp;#nbsp;"] -->|"#nbsp;共享#nbsp;"| Shared
+    User["#nbsp;#nbsp;你#nbsp;#nbsp;"] -->|"#nbsp;新建对话#nbsp;"| Chats
+    AccMem["#nbsp;#nbsp;账号记忆#nbsp;#nbsp;"] -.->|"#nbsp;可关闭#nbsp;"| Chats
 
     subgraph Shared["#nbsp;#nbsp;项目共享上下文#nbsp;#nbsp;"]
         direction LR
@@ -45,10 +45,10 @@ graph TB
     end
 
     Shared --> Chats
-    KB -->|容量不足时| RAG["#nbsp;#nbsp;RAG 检索#nbsp;#nbsp;"]
+    KB -->|"#nbsp;容量不足时#nbsp;"| RAG["#nbsp;#nbsp;RAG 检索#nbsp;#nbsp;"]
 
-    style Shared fill:none,stroke:#57606a,stroke-dasharray:4 3
     style Chats fill:none,stroke:#57606a,stroke-dasharray:4 3
+    style Shared fill:none,stroke:#57606a,stroke-dasharray:4 3
     style Team fill:#f6f8fa,stroke:#57606a,color:#1f2328
     style User fill:#f6f8fa,stroke:#57606a,color:#1f2328
     style AccMem fill:#f6f8fa,stroke:#57606a,color:#1f2328
@@ -75,11 +75,11 @@ graph TB
 
 ```mermaid
 graph TB
-    User["#nbsp;#nbsp;你#nbsp;#nbsp;"] -->|任务或提问| Conv["#nbsp;#nbsp;项目对话#nbsp;#nbsp;"]
-    Conv -->|快速问题| Answer["#nbsp;#nbsp;直接回答#nbsp;#nbsp;"]
-    Conv -->|新工作| Threads
-    Sched["#nbsp;#nbsp;定时任务#nbsp;#nbsp;"] -->|按计划| Threads
-    Standing -->|启动时带上| Threads
+    User["#nbsp;#nbsp;你#nbsp;#nbsp;"] -->|"#nbsp;任务或提问#nbsp;"| Conv["#nbsp;#nbsp;项目对话#nbsp;#nbsp;"]
+    Conv -->|"#nbsp;快速问题#nbsp;"| Answer["#nbsp;#nbsp;直接回答#nbsp;#nbsp;"]
+    Conv -->|"#nbsp;新工作#nbsp;"| Threads
+    Sched["#nbsp;#nbsp;定时任务#nbsp;#nbsp;"] -->|"#nbsp;按计划#nbsp;"| Threads
+    Standing -->|"#nbsp;启动时带上#nbsp;"| Threads
 
     subgraph Standing["#nbsp;#nbsp;常驻上下文#nbsp;#nbsp;"]
         direction LR
@@ -95,8 +95,8 @@ graph TB
         T2["#nbsp;#nbsp;线程 B#nbsp;#nbsp;"]
     end
 
-    T1 -->|交付| GH["#nbsp;#nbsp;分支和 PR#nbsp;#nbsp;"]
-    T2 -->|交付| Ctx["#nbsp;#nbsp;文件#nbsp;#nbsp;"]
+    T1 -->|"#nbsp;交付#nbsp;"| GH["#nbsp;#nbsp;分支和 PR#nbsp;#nbsp;"]
+    T2 -->|"#nbsp;交付#nbsp;"| Ctx["#nbsp;#nbsp;文件#nbsp;#nbsp;"]
 
     style Standing fill:none,stroke:#57606a,stroke-dasharray:4 3
     style Threads fill:none,stroke:#57606a,stroke-dasharray:4 3

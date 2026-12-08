@@ -41,22 +41,37 @@
 
 ```mermaid
 graph TB
-    User[你] -->|发送任务 / 提问| Conv[项目对话<br/>协调者]
-    Conv -->|快速问题| Answer[直接回答]
-    Conv -->|新工作| T1[线程 A]
-    Conv -->|新工作| T2[线程 B]
-    Conv -->|跟进| T3[已有线程 C]
-    T1 -->|分支 + PR| GH[GitHub]
-    T2 -->|文件| Ctx[Context 标签页]
-    T1 & T2 & T3 -->|完成后回报| Conv
-    Ov[Overview<br/>面板] -.按状态追踪.-> T1 & T2 & T3
+    User["#nbsp;#nbsp;你#nbsp;#nbsp;"] -->|"#nbsp;发送任务 / 提问#nbsp;"| Conv["#nbsp;#nbsp;项目对话#nbsp;#nbsp;<br/>#nbsp;#nbsp;协调者#nbsp;#nbsp;"]
+    Conv -->|"#nbsp;快速问题#nbsp;"| Answer["#nbsp;#nbsp;直接回答#nbsp;#nbsp;"]
+    Conv -->|"#nbsp;新工作#nbsp;"| T1["#nbsp;#nbsp;线程 A#nbsp;#nbsp;"]
+    Conv -->|"#nbsp;新工作#nbsp;"| T2["#nbsp;#nbsp;线程 B#nbsp;#nbsp;"]
+    Conv -->|"#nbsp;跟进#nbsp;"| T3["#nbsp;#nbsp;已有线程 C#nbsp;#nbsp;"]
+    T1 -->|"#nbsp;分支 + PR#nbsp;"| GH["#nbsp;#nbsp;GitHub#nbsp;#nbsp;"]
+    T2 -->|"#nbsp;文件#nbsp;"| Ctx["#nbsp;#nbsp;Context 标签页#nbsp;#nbsp;"]
+    T1 & T2 & T3 -->|"#nbsp;完成后回报#nbsp;"| Conv
+    Ov["#nbsp;#nbsp;Overview#nbsp;#nbsp;<br/>#nbsp;#nbsp;面板#nbsp;#nbsp;"] -.->|"#nbsp;按状态追踪#nbsp;"| T1 & T2 & T3
 
-    subgraph Standing["常驻上下文"]
-        Inst[项目指令]
-        Mem[项目记忆<br/>MEMORY.md]
-        Repo[仓库、文件<br/>云环境]
+    subgraph Standing["#nbsp;#nbsp;常驻上下文#nbsp;#nbsp;"]
+        Inst["#nbsp;#nbsp;项目指令#nbsp;#nbsp;"]
+        Mem["#nbsp;#nbsp;项目记忆#nbsp;#nbsp;<br/>#nbsp;#nbsp;MEMORY.md#nbsp;#nbsp;"]
+        Repo["#nbsp;#nbsp;仓库、文件#nbsp;#nbsp;<br/>#nbsp;#nbsp;云环境#nbsp;#nbsp;"]
     end
     Standing --> T1 & T2 & T3
+
+    style Standing fill:none,stroke:#57606a,stroke-dasharray:4 3
+    style User fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style Conv fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style Answer fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style T1 fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style T2 fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style T3 fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style GH fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style Ctx fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style Ov fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style Inst fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style Mem fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style Repo fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    linkStyle default fill:none,stroke:#57606a,stroke-width:1.5px
 ```
 
 | 组成 | 作用 |

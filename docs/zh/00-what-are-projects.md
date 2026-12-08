@@ -101,13 +101,22 @@
 
 ```mermaid
 graph LR
-    You[你] --> Coord[项目对话<br/>协调者]
-    Coord --> T1[线程 1]
-    Coord --> T2[线程 2]
-    Coord --> T3[线程 3]
-    T1 & T2 & T3 -->|完成后回报| Coord
-    T1 -->|分支 / PR| GH[GitHub]
-    T2 -->|文件| Ctx[Context]
+    You["#nbsp;#nbsp;你#nbsp;#nbsp;"] --> Coord["#nbsp;#nbsp;项目对话#nbsp;#nbsp;<br/>#nbsp;#nbsp;协调者#nbsp;#nbsp;"]
+    Coord --> T1["#nbsp;#nbsp;线程 1#nbsp;#nbsp;"]
+    Coord --> T2["#nbsp;#nbsp;线程 2#nbsp;#nbsp;"]
+    Coord --> T3["#nbsp;#nbsp;线程 3#nbsp;#nbsp;"]
+    T1 & T2 & T3 -->|"#nbsp;完成后回报#nbsp;"| Coord
+    T1 -->|"#nbsp;分支 / PR#nbsp;"| GH["#nbsp;#nbsp;GitHub#nbsp;#nbsp;"]
+    T2 -->|"#nbsp;文件#nbsp;"| Ctx["#nbsp;#nbsp;Context#nbsp;#nbsp;"]
+
+    style You fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style Coord fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style T1 fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style T2 fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style T3 fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style GH fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style Ctx fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    linkStyle default fill:none,stroke:#57606a,stroke-width:1.5px
 ```
 
 ### 适合做什么

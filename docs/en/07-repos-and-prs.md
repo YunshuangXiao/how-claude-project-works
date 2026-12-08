@@ -69,16 +69,28 @@ When a step is missing, the **New project** dialog and the project page name it 
 
 ```mermaid
 graph LR
-    A[Thread starts] --> B[New branch from the default branch]
-    B --> C[Change code / run tests]
-    C --> D{Open a PR?}
-    D -->|when you ask<br/>or for a concrete fix| E[Open PR]
-    E --> F[Watch the PR with auto-fix]
-    F -->|CI fails| G[Push fixes]
-    F -->|review comments| H[Address comments]
+    A["#nbsp;#nbsp;Thread starts#nbsp;#nbsp;"] --> B["#nbsp;#nbsp;New branch from the default branch#nbsp;#nbsp;"]
+    B --> C["#nbsp;#nbsp;Change code / run tests#nbsp;#nbsp;"]
+    C --> D{"#nbsp;#nbsp;Open a PR?#nbsp;#nbsp;"}
+    D -->|"#nbsp;when you ask#nbsp;<br/>#nbsp;or for a concrete fix#nbsp;"| E["#nbsp;#nbsp;Open PR#nbsp;#nbsp;"]
+    E --> F["#nbsp;#nbsp;Watch the PR with auto-fix#nbsp;#nbsp;"]
+    F -->|"#nbsp;CI fails#nbsp;"| G["#nbsp;#nbsp;Push fixes#nbsp;#nbsp;"]
+    F -->|"#nbsp;review comments#nbsp;"| H["#nbsp;#nbsp;Address comments#nbsp;#nbsp;"]
     G & H --> F
-    F -->|checks pass| I[Tell you in the thread it's ready]
-    I --> J[You review and merge]
+    F -->|"#nbsp;checks pass#nbsp;"| I["#nbsp;#nbsp;Tell you in the thread it's ready#nbsp;#nbsp;"]
+    I --> J["#nbsp;#nbsp;You review and merge#nbsp;#nbsp;"]
+
+    style A fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style B fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style C fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style D fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style E fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style F fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style G fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style H fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style I fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style J fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    linkStyle default fill:none,stroke:#57606a,stroke-width:1.5px
 ```
 
 | Step | Default |

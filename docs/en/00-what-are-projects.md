@@ -101,13 +101,22 @@ Every thread starts with the project's instructions; cloud threads also start wi
 
 ```mermaid
 graph LR
-    You[You] --> Coord[Project conversation<br/>Project coordinator]
-    Coord --> T1[Thread 1]
-    Coord --> T2[Thread 2]
-    Coord --> T3[Thread 3]
-    T1 & T2 & T3 -->|report back| Coord
-    T1 -->|branch / PR| GH[GitHub]
-    T2 -->|files| Ctx[Context]
+    You["#nbsp;#nbsp;You#nbsp;#nbsp;"] --> Coord["#nbsp;#nbsp;Project conversation#nbsp;#nbsp;<br/>#nbsp;#nbsp;Project coordinator#nbsp;#nbsp;"]
+    Coord --> T1["#nbsp;#nbsp;Thread 1#nbsp;#nbsp;"]
+    Coord --> T2["#nbsp;#nbsp;Thread 2#nbsp;#nbsp;"]
+    Coord --> T3["#nbsp;#nbsp;Thread 3#nbsp;#nbsp;"]
+    T1 & T2 & T3 -->|"#nbsp;report back#nbsp;"| Coord
+    T1 -->|"#nbsp;branch / PR#nbsp;"| GH["#nbsp;#nbsp;GitHub#nbsp;#nbsp;"]
+    T2 -->|"#nbsp;files#nbsp;"| Ctx["#nbsp;#nbsp;Context#nbsp;#nbsp;"]
+
+    style You fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style Coord fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style T1 fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style T2 fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style T3 fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style GH fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style Ctx fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    linkStyle default fill:none,stroke:#57606a,stroke-width:1.5px
 ```
 
 ### What they're good for

@@ -41,22 +41,37 @@ New projects are in public beta on Pro, Max, Ultra, Team, and Enterprise plans:
 
 ```mermaid
 graph TB
-    User[You] -->|send tasks / questions| Conv[Project conversation<br/>Project coordinator]
-    Conv -->|quick question| Answer[Answered in place]
-    Conv -->|new work| T1[Thread A]
-    Conv -->|new work| T2[Thread B]
-    Conv -->|follow-up| T3[Existing thread C]
-    T1 -->|branch + PR| GH[GitHub]
-    T2 -->|files| Ctx[Context tab]
-    T1 & T2 & T3 -->|report back when done| Conv
-    Ov[Overview pane] -.tracks state.-> T1 & T2 & T3
+    User["#nbsp;#nbsp;You#nbsp;#nbsp;"] -->|"#nbsp;send tasks / questions#nbsp;"| Conv["#nbsp;#nbsp;Project conversation#nbsp;#nbsp;<br/>#nbsp;#nbsp;Project coordinator#nbsp;#nbsp;"]
+    Conv -->|"#nbsp;quick question#nbsp;"| Answer["#nbsp;#nbsp;Answered in place#nbsp;#nbsp;"]
+    Conv -->|"#nbsp;new work#nbsp;"| T1["#nbsp;#nbsp;Thread A#nbsp;#nbsp;"]
+    Conv -->|"#nbsp;new work#nbsp;"| T2["#nbsp;#nbsp;Thread B#nbsp;#nbsp;"]
+    Conv -->|"#nbsp;follow-up#nbsp;"| T3["#nbsp;#nbsp;Existing thread C#nbsp;#nbsp;"]
+    T1 -->|"#nbsp;branch + PR#nbsp;"| GH["#nbsp;#nbsp;GitHub#nbsp;#nbsp;"]
+    T2 -->|"#nbsp;files#nbsp;"| Ctx["#nbsp;#nbsp;Context tab#nbsp;#nbsp;"]
+    T1 & T2 & T3 -->|"#nbsp;report back when done#nbsp;"| Conv
+    Ov["#nbsp;#nbsp;Overview pane#nbsp;#nbsp;"] -.->|"#nbsp;tracks state#nbsp;"| T1 & T2 & T3
 
-    subgraph Standing["Standing context"]
-        Inst[Project instructions]
-        Mem[Project memory MEMORY.md]
-        Repo[Repositories / files / cloud environment]
+    subgraph Standing["#nbsp;#nbsp;Standing context#nbsp;#nbsp;"]
+        Inst["#nbsp;#nbsp;Project instructions#nbsp;#nbsp;"]
+        Mem["#nbsp;#nbsp;Project memory MEMORY.md#nbsp;#nbsp;"]
+        Repo["#nbsp;#nbsp;Repositories / files / cloud environment#nbsp;#nbsp;"]
     end
     Standing --> T1 & T2 & T3
+
+    style Standing fill:none,stroke:#57606a,stroke-dasharray:4 3
+    style User fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style Conv fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style Answer fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style T1 fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style T2 fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style T3 fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style GH fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style Ctx fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style Ov fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style Inst fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style Mem fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style Repo fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    linkStyle default fill:none,stroke:#57606a,stroke-width:1.5px
 ```
 
 | Part | Role |

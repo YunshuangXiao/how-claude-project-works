@@ -27,9 +27,9 @@ They share a name but work very differently. This repository explains how they w
 
 ```mermaid
 graph TB
-    Team["#nbsp;#nbsp;Organization members#nbsp;#nbsp;"] -->|share| Shared
-    User["#nbsp;#nbsp;You#nbsp;#nbsp;"] -->|start a chat| Chats
-    AccMem["#nbsp;#nbsp;Account memory#nbsp;#nbsp;"] -.->|can be off| Chats
+    Team["#nbsp;#nbsp;Organization members#nbsp;#nbsp;"] -->|"#nbsp;share#nbsp;"| Shared
+    User["#nbsp;#nbsp;You#nbsp;#nbsp;"] -->|"#nbsp;start a chat#nbsp;"| Chats
+    AccMem["#nbsp;#nbsp;Account memory#nbsp;#nbsp;"] -.->|"#nbsp;can be off#nbsp;"| Chats
 
     subgraph Shared["#nbsp;#nbsp;Shared project context#nbsp;#nbsp;"]
         direction LR
@@ -45,10 +45,10 @@ graph TB
     end
 
     Shared --> Chats
-    KB -->|when it fills up| RAG["#nbsp;#nbsp;RAG retrieval#nbsp;#nbsp;"]
+    KB -->|"#nbsp;when it fills up#nbsp;"| RAG["#nbsp;#nbsp;RAG retrieval#nbsp;#nbsp;"]
 
-    style Shared fill:none,stroke:#57606a,stroke-dasharray:4 3
     style Chats fill:none,stroke:#57606a,stroke-dasharray:4 3
+    style Shared fill:none,stroke:#57606a,stroke-dasharray:4 3
     style Team fill:#f6f8fa,stroke:#57606a,color:#1f2328
     style User fill:#f6f8fa,stroke:#57606a,color:#1f2328
     style AccMem fill:#f6f8fa,stroke:#57606a,color:#1f2328
@@ -75,11 +75,11 @@ graph TB
 
 ```mermaid
 graph TB
-    User["#nbsp;#nbsp;You#nbsp;#nbsp;"] -->|tasks or questions| Conv["#nbsp;#nbsp;Project conversation#nbsp;#nbsp;"]
-    Conv -->|quick question| Answer["#nbsp;#nbsp;Answered in place#nbsp;#nbsp;"]
-    Conv -->|new work| Threads
-    Sched["#nbsp;#nbsp;Scheduled tasks#nbsp;#nbsp;"] -->|on schedule| Threads
-    Standing -->|loaded at start| Threads
+    User["#nbsp;#nbsp;You#nbsp;#nbsp;"] -->|"#nbsp;tasks or questions#nbsp;"| Conv["#nbsp;#nbsp;Project conversation#nbsp;#nbsp;"]
+    Conv -->|"#nbsp;quick question#nbsp;"| Answer["#nbsp;#nbsp;Answered in place#nbsp;#nbsp;"]
+    Conv -->|"#nbsp;new work#nbsp;"| Threads
+    Sched["#nbsp;#nbsp;Scheduled tasks#nbsp;#nbsp;"] -->|"#nbsp;on schedule#nbsp;"| Threads
+    Standing -->|"#nbsp;loaded at start#nbsp;"| Threads
 
     subgraph Standing["#nbsp;#nbsp;Standing context#nbsp;#nbsp;"]
         direction LR
@@ -95,8 +95,8 @@ graph TB
         T2["#nbsp;#nbsp;Thread B#nbsp;#nbsp;"]
     end
 
-    T1 -->|delivers| GH["#nbsp;#nbsp;Branch and PR#nbsp;#nbsp;"]
-    T2 -->|delivers| Ctx["#nbsp;#nbsp;Files#nbsp;#nbsp;"]
+    T1 -->|"#nbsp;delivers#nbsp;"| GH["#nbsp;#nbsp;Branch and PR#nbsp;#nbsp;"]
+    T2 -->|"#nbsp;delivers#nbsp;"| Ctx["#nbsp;#nbsp;Files#nbsp;#nbsp;"]
 
     style Standing fill:none,stroke:#57606a,stroke-dasharray:4 3
     style Threads fill:none,stroke:#57606a,stroke-dasharray:4 3
