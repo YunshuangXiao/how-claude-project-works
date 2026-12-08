@@ -27,25 +27,25 @@ Claude 里的"项目"现在有两种：
 
 ```mermaid
 graph TB
-    Team["组织成员"] -->|共享| Shared
-    User["你"] -->|新建对话| Chats
-    AccMem["账号记忆"] -.->|可关闭| Chats
+    Team["#nbsp;#nbsp;组织成员#nbsp;#nbsp;"] -->|共享| Shared
+    User["#nbsp;#nbsp;你#nbsp;#nbsp;"] -->|新建对话| Chats
+    AccMem["#nbsp;#nbsp;账号记忆#nbsp;#nbsp;"] -.->|可关闭| Chats
 
-    subgraph Shared["项目共享上下文"]
+    subgraph Shared["#nbsp;#nbsp;项目共享上下文#nbsp;#nbsp;"]
         direction LR
-        Inst["项目指令"]
-        KB["项目知识"]
-        Mem["项目记忆"]
+        Inst["#nbsp;#nbsp;项目指令#nbsp;#nbsp;"]
+        KB["#nbsp;#nbsp;项目知识#nbsp;#nbsp;"]
+        Mem["#nbsp;#nbsp;项目记忆#nbsp;#nbsp;"]
     end
 
-    subgraph Chats["项目内的对话"]
+    subgraph Chats["#nbsp;#nbsp;项目内的对话#nbsp;#nbsp;"]
         direction LR
-        C1["对话 A"]
-        C2["对话 B"]
+        C1["#nbsp;#nbsp;对话 A#nbsp;#nbsp;"]
+        C2["#nbsp;#nbsp;对话 B#nbsp;#nbsp;"]
     end
 
     Shared --> Chats
-    KB -->|容量不足时| RAG["RAG 检索"]
+    KB -->|容量不足时| RAG["#nbsp;#nbsp;RAG 检索#nbsp;#nbsp;"]
 
     style Shared fill:none,stroke:#57606a,stroke-dasharray:4 3
     style Chats fill:none,stroke:#57606a,stroke-dasharray:4 3
@@ -75,28 +75,28 @@ graph TB
 
 ```mermaid
 graph TB
-    User["你"] -->|任务或提问| Conv["项目对话"]
-    Conv -->|快速问题| Answer["直接回答"]
+    User["#nbsp;#nbsp;你#nbsp;#nbsp;"] -->|任务或提问| Conv["#nbsp;#nbsp;项目对话#nbsp;#nbsp;"]
+    Conv -->|快速问题| Answer["#nbsp;#nbsp;直接回答#nbsp;#nbsp;"]
     Conv -->|新工作| Threads
-    Sched["定时任务"] -->|按计划| Threads
+    Sched["#nbsp;#nbsp;定时任务#nbsp;#nbsp;"] -->|按计划| Threads
     Standing -->|启动时带上| Threads
 
-    subgraph Standing["常驻上下文"]
+    subgraph Standing["#nbsp;#nbsp;常驻上下文#nbsp;#nbsp;"]
         direction LR
-        Inst["项目指令"]
-        Mem["项目记忆"]
-        Repo["仓库和文件"]
-        Env["云环境"]
+        Inst["#nbsp;#nbsp;项目指令#nbsp;#nbsp;"]
+        Mem["#nbsp;#nbsp;项目记忆#nbsp;#nbsp;"]
+        Repo["#nbsp;#nbsp;仓库和文件#nbsp;#nbsp;"]
+        Env["#nbsp;#nbsp;云环境#nbsp;#nbsp;"]
     end
 
-    subgraph Threads["并行线程"]
+    subgraph Threads["#nbsp;#nbsp;并行线程#nbsp;#nbsp;"]
         direction LR
-        T1["线程 A"]
-        T2["线程 B"]
+        T1["#nbsp;#nbsp;线程 A#nbsp;#nbsp;"]
+        T2["#nbsp;#nbsp;线程 B#nbsp;#nbsp;"]
     end
 
-    T1 -->|交付| GH["分支和 PR"]
-    T2 -->|交付| Ctx["文件"]
+    T1 -->|交付| GH["#nbsp;#nbsp;分支和 PR#nbsp;#nbsp;"]
+    T2 -->|交付| Ctx["#nbsp;#nbsp;文件#nbsp;#nbsp;"]
 
     style Standing fill:none,stroke:#57606a,stroke-dasharray:4 3
     style Threads fill:none,stroke:#57606a,stroke-dasharray:4 3

@@ -27,25 +27,25 @@ They share a name but work very differently. This repository explains how they w
 
 ```mermaid
 graph TB
-    Team["Organization members"] -->|share| Shared
-    User["You"] -->|start a chat| Chats
-    AccMem["Account memory"] -.->|can be off| Chats
+    Team["#nbsp;#nbsp;Organization members#nbsp;#nbsp;"] -->|share| Shared
+    User["#nbsp;#nbsp;You#nbsp;#nbsp;"] -->|start a chat| Chats
+    AccMem["#nbsp;#nbsp;Account memory#nbsp;#nbsp;"] -.->|can be off| Chats
 
-    subgraph Shared["Shared project context"]
+    subgraph Shared["#nbsp;#nbsp;Shared project context#nbsp;#nbsp;"]
         direction LR
-        Inst["Instructions"]
-        KB["Knowledge"]
-        Mem["Project memory"]
+        Inst["#nbsp;#nbsp;Instructions#nbsp;#nbsp;"]
+        KB["#nbsp;#nbsp;Knowledge#nbsp;#nbsp;"]
+        Mem["#nbsp;#nbsp;Project memory#nbsp;#nbsp;"]
     end
 
-    subgraph Chats["Chats in the project"]
+    subgraph Chats["#nbsp;#nbsp;Chats in the project#nbsp;#nbsp;"]
         direction LR
-        C1["Chat A"]
-        C2["Chat B"]
+        C1["#nbsp;#nbsp;Chat A#nbsp;#nbsp;"]
+        C2["#nbsp;#nbsp;Chat B#nbsp;#nbsp;"]
     end
 
     Shared --> Chats
-    KB -->|when it fills up| RAG["RAG retrieval"]
+    KB -->|when it fills up| RAG["#nbsp;#nbsp;RAG retrieval#nbsp;#nbsp;"]
 
     style Shared fill:none,stroke:#57606a,stroke-dasharray:4 3
     style Chats fill:none,stroke:#57606a,stroke-dasharray:4 3
@@ -75,28 +75,28 @@ graph TB
 
 ```mermaid
 graph TB
-    User["You"] -->|tasks or questions| Conv["Project conversation"]
-    Conv -->|quick question| Answer["Answered in place"]
+    User["#nbsp;#nbsp;You#nbsp;#nbsp;"] -->|tasks or questions| Conv["#nbsp;#nbsp;Project conversation#nbsp;#nbsp;"]
+    Conv -->|quick question| Answer["#nbsp;#nbsp;Answered in place#nbsp;#nbsp;"]
     Conv -->|new work| Threads
-    Sched["Scheduled tasks"] -->|on schedule| Threads
+    Sched["#nbsp;#nbsp;Scheduled tasks#nbsp;#nbsp;"] -->|on schedule| Threads
     Standing -->|loaded at start| Threads
 
-    subgraph Standing["Standing context"]
+    subgraph Standing["#nbsp;#nbsp;Standing context#nbsp;#nbsp;"]
         direction LR
-        Inst["Instructions"]
-        Mem["Project memory"]
-        Repo["Repos and files"]
-        Env["Cloud environment"]
+        Inst["#nbsp;#nbsp;Instructions#nbsp;#nbsp;"]
+        Mem["#nbsp;#nbsp;Project memory#nbsp;#nbsp;"]
+        Repo["#nbsp;#nbsp;Repos and files#nbsp;#nbsp;"]
+        Env["#nbsp;#nbsp;Cloud environment#nbsp;#nbsp;"]
     end
 
-    subgraph Threads["Parallel threads"]
+    subgraph Threads["#nbsp;#nbsp;Parallel threads#nbsp;#nbsp;"]
         direction LR
-        T1["Thread A"]
-        T2["Thread B"]
+        T1["#nbsp;#nbsp;Thread A#nbsp;#nbsp;"]
+        T2["#nbsp;#nbsp;Thread B#nbsp;#nbsp;"]
     end
 
-    T1 -->|delivers| GH["Branch and PR"]
-    T2 -->|delivers| Ctx["Files"]
+    T1 -->|delivers| GH["#nbsp;#nbsp;Branch and PR#nbsp;#nbsp;"]
+    T2 -->|delivers| Ctx["#nbsp;#nbsp;Files#nbsp;#nbsp;"]
 
     style Standing fill:none,stroke:#57606a,stroke-dasharray:4 3
     style Threads fill:none,stroke:#57606a,stroke-dasharray:4 3

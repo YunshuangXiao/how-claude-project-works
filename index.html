@@ -176,8 +176,9 @@
     .markdown-section hr { height: 0.25em; padding: 0; margin: 24px 0; border: 0; background: var(--gh-border-muted); }
     .markdown-section img { background: transparent; }
     .markdown-section .mermaid { text-align: center; margin-bottom: 16px; }
-    .markdown-section .mermaid svg,
-    .markdown-section .mermaid svg * { font-family: var(--base-font-family) !important; }
+    /* Diagram text: plain weight, no page paragraph styles, so the measured size matches the drawn size */
+    .markdown-section .mermaid svg { font-weight: 400; line-height: 1.5; }
+    .markdown-section .mermaid svg p { margin: 0; line-height: 1.5; }
 
     /* Sidebar like GitHub's left navigation */
     .sidebar { border-right: 1px solid var(--gh-border); }
@@ -298,7 +299,8 @@
       document.querySelectorAll('.mermaid').forEach(function (el) {
         if (!el.dataset.src || (el.dataset.done && !force)) return;
         var id = 'mermaid-' + Math.random().toString(36).slice(2, 11);
-        mermaid.render(id, decodeURIComponent(el.dataset.src)).then(function (result) {
+        // Measure text inside the diagram's own container, so page CSS applies while measuring and drawing alike
+        mermaid.render(id, decodeURIComponent(el.dataset.src), el).then(function (result) {
           el.innerHTML = result.svg;
           el.dataset.done = '1';
         }).catch(function (e) { console.warn('Mermaid render error:', e); });
