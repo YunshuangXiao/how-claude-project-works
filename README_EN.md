@@ -4,14 +4,13 @@
 
 **How Claude Projects work and how to use them — classic and new versions side by side**
 
+[![Read online](https://img.shields.io/badge/Read_online-GitHub_Pages-0969da?style=flat-square&logo=github)](https://yunshuangxiao.github.io/how-claude-project-works/#/en/)
 [![GitHub stars](https://img.shields.io/github/stars/YunshuangXiao/how-claude-project-works?style=flat-square&logo=github)](https://github.com/YunshuangXiao/how-claude-project-works)
 [![GitHub forks](https://img.shields.io/github/forks/YunshuangXiao/how-claude-project-works?style=flat-square&logo=github)](https://github.com/YunshuangXiao/how-claude-project-works/fork)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](./LICENSE)
 [![Docs](https://img.shields.io/badge/Docs-12_chapters-orange?style=flat-square)](#-contents)
 [![Languages](https://img.shields.io/badge/Languages-%E4%B8%AD%E6%96%87_%7C_English-blue?style=flat-square)](./README.md)
-[![Sources](https://img.shields.io/badge/Sources-Official_Claude_docs-D97757?style=flat-square)](https://code.claude.com/docs/en/claude-projects)
 [![Updated](https://img.shields.io/badge/Updated-2026--12-lightgrey?style=flat-square)](#-contents)
-[![Written with Claude](https://img.shields.io/badge/Written_with-Claude-D97757?style=flat-square)](#-how-these-docs-were-made)
 
 </div>
 
@@ -47,6 +46,19 @@ graph TB
 
     Shared --> Chats
     KB -->|when it fills up| RAG["RAG retrieval"]
+
+    style Shared fill:none,stroke:#57606a,stroke-dasharray:4 3
+    style Chats fill:none,stroke:#57606a,stroke-dasharray:4 3
+    style Team fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style User fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style AccMem fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style Inst fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style KB fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style Mem fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style C1 fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style C2 fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style RAG fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    linkStyle default fill:none,stroke:#57606a,stroke-width:1.5px
 ```
 
 | Part | Description |
@@ -85,6 +97,22 @@ graph TB
 
     T1 -->|delivers| GH["Branch and PR"]
     T2 -->|delivers| Ctx["Files"]
+
+    style Standing fill:none,stroke:#57606a,stroke-dasharray:4 3
+    style Threads fill:none,stroke:#57606a,stroke-dasharray:4 3
+    style User fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style Conv fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style Answer fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style Sched fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style Inst fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style Mem fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style Repo fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style Env fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style T1 fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style T2 fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style GH fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    style Ctx fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    linkStyle default fill:none,stroke:#57606a,stroke-width:1.5px
 ```
 
 | Part | Description |
